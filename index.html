@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aqua Glamping - Trị An Team Building App</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg-main: #f0f4f8;
+            --primary: #0f766e; /* Teal 700 */
+            --primary-light: #14b8a6; /* Teal 500 */
+            --primary-bg: #ccfbf1; /* Teal 100 */
+            --dark: #0f172a; /* Slate 900 */
+            --text-main: #334155; /* Slate 700 */
+            --text-light: #64748b; /* Slate 500 */
+            --white: #ffffff;
+            --accent: #f59e0b; /* Amber 500 */
+            --danger: #ef4444;
+            --success: #22c55e;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: #fafbfc;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: var(--shadow-lg);
+            padding-bottom: 75px;
+        }
+
+        .app-header {
+            background: linear-gradient(135deg, var(--primary) 0%, #0d9488 100%);
+            color: var(--white);
+            padding: 24px 20px 28px 20px;
+            border-bottom-left-radius: 24px;
+            border-bottom-right-radius: 24px;
+            position: relative;
+            box-shadow: var(--shadow);
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .badge-live {
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(4px);
+        }
+
+        .badge-live .dot {
+            width: 6px;
+            height: 6px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.5; }
+            100% { transform: scale(0.9); opacity: 1; }
+        }
+
+        .app-title {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .app-subtitle {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+            margin-top: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .budget-controller {
+            background-color: var(--white);
+            margin: -15px 16px 20px 16px;
+            padding: 16px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            z-index: 10;
+        }
+
+        .controller-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-light);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .selector-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .selector-btn {
+            flex: 1;
+            background-color: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            padding: 10px 4px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-align: center;
+        }
+
+        .selector-btn.active {
+            background-color: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .dynamic-cost-card {
+            background: linear-gradient(135deg, #f0fdfa 0%, #e6fffa 100%);
+            border: 1px solid #b2f5ea;
+            padding: 14px 12px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .cost-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .cost-value-container {
+            text-align: right;
+        }
+
+        .cost-main {
+            font-size: 19px;
+            font-weight: 800;
+            color: #0d9488;
+        }
+
+        .cost-sub {
+            font-size: 11px;
+            color: var(--text-light);
+        }
+
+        .badge-discount {
+            background-color: var(--danger);
+            color: white;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 4px;
+        }
+
+        .view-content {
+            padding: 0 16px;
+            display: none;
+        }
+
+        .view-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-card {
+            background-color: var(--white);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 12px;
+            border-bottom: 1px solid #f1f5f9;
+            padding-bottom: 8px;
+        }
+
+        .card-header i {
+            color: var(--primary-light);
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 0;
+            font-size: 13px;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: var(--text-light);
+        }
+
+        .info-val {
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .day-tab-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .day-btn {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            border: none;
+            background-color: #e2e8f0;
+            color: var(--text-light);
+            cursor: pointer;
+        }
+
+        .day-btn.active {
+            background-color: var(--dark);
+            color: var(--white);
+        }
+
+        .timeline-wrapper {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px dashed #cbd5e1;
+            margin-left: 10px;
+            margin-top: 10px;
+        }
+
+        .timeline-node {
+            position: relative;
+            margin-bottom: 24px;
+        }
+
+        .timeline-icon {
+            position: absolute;
+            left: -29px;
+            top: 2px;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 2px var(--primary-bg);
+        }
+
+        .timeline-time-badge {
+            font-size: 11px;
+            font-weight: 700;
+            background-color: var(--primary-bg);
+            color: var(--primary);
+            padding: 2px 8px;
+            border-radius: 6px;
+            display: inline-block;
+            margin-bottom: 6px;
+        }
+
+        .timeline-title-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .timeline-desc {
+            font-size: 12.5px;
+            color: var(--text-main);
+            line-height: 1.5;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #f1f5f9;
+            cursor: pointer;
+        }
+
+        .checkbox-custom {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #cbd5e1;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .check-item.checked .checkbox-custom {
+            background-color: var(--primary-light);
+            border-color: var(--primary-light);
+        }
+
+        .check-item.checked .checkbox-custom::after {
+            content: "✓";
+            color: white;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .check-item.checked .check-text {
+            text-decoration: line-through;
+            color: var(--text-light);
+        }
+
+        .check-text {
+            font-size: 13.5px;
+            font-weight: 500;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 480px;
+            height: 64px;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            width: 25%;
+            height: 100%;
+            gap: 4px;
+            transition: color 0.2s;
+        }
+
+        .nav-item i {
+            font-size: 18px;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+        }
+
+        .progress-container {
+            padding: 0 16px;
+            margin-bottom: 12px;
+        }
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .progress-bar-bg {
+            background-color: #e2e8f0;
+            height: 6px;
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-bar-fill {
+            background-color: var(--primary-light);
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- App Header -->
+        <div class="app-header">
+            <div class="header-top">
+                <div class="app-title">Trị An Glamping</div>
+                <div class="badge-live"><div class="dot"></div>Thứ 7 & CN</div>
+            </div>
+            <div class="app-subtitle">
+                <i class="fa-solid fa-compass"></i> Royal Tent (5 người/lều) • Giảm 150k + 5% Bill
+            </div>
+        </div>
+
+        <!-- Interactive Budget Controller -->
+        <div class="budget-controller">
+            <div class="controller-title">
+                <i class="fa-solid fa-sliders"></i> Lựa chọn số lượng thành viên (Thứ 7)
+            </div>
+            
+            <div class="selector-group">
+                <div class="selector-btn active" onclick="setCount(10)" id="btn-count-10">👥 Đoàn 10 Người</div>
+                <div class="selector-btn" onclick="setCount(15)" id="btn-count-15">👥 Đoàn 15 Người</div>
+            </div>
+
+            <div class="dynamic-cost-card">
+                <div>
+                    <div class="cost-label" id="txt-tent-desc">Hạng lều: Royal Tent (2 lều)</div>
+                    <div class="badge-discount"><i class="fa-solid fa-fire"></i> Đã kích hoạt giảm giá kép</div>
+                </div>
+                <div class="cost-value-container">
+                    <div class="cost-main" id="txt-total-cost">10,450,000đ</div>
+                    <div class="cost-sub" id="txt-per-cost">~1,045,000đ/người</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Checklist Progress -->
+        <div class="progress-container">
+            <div class="progress-header">
+                <span>Tiến độ chuẩn bị hành lý</span>
+                <span id="progress-percent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+                <div class="progress-bar-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <!-- TAB 1: TỔNG QUAN / GIẢI PHÁP -->
+        <div class="view-content active" id="view-overview">
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-star"></i> Cơ Cấu Phòng & Ưu Đãi Nhóm
+                </div>
+                <p style="font-size: 13px; line-height: 1.6; color: var(--text-main);">
+                    Mô hình sắp xếp phòng ở để có mức giá tốt nhất theo đúng yêu cầu thiết lập:
+                </p>
+                <div style="margin-top: 10px;">
+                    <div class="info-row">
+                        <span class="info-label">Phương án lều</span>
+                        <span class="info-val" style="color: var(--primary);" id="txt-overview-tents">Sử dụng 2 lều Royal Tent</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Cơ cấu phân bổ</span>
+                        <span class="info-val" id="txt-overview-layout">Cố định 5 thành viên / lều</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ưu đãi tầng 1</span>
+                        <span class="info-val" style="color: var(--danger); font-weight:700;">Giảm thẳng 150k/người vào tiền phòng</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Ưu đãi tầng 2</span>
+                        <span class="info-val" style="color: var(--danger); font-weight:700;">Chiết khấu thêm 5% trên tổng hóa đơn</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-circle-check"></i> Tiện Ích Đã Bao Gồm Trong Vé
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12.5px;">
+                    <div style="background:#f8fafc; padding:8px; border-radius:8px;"><i class="fa-solid fa-utensils" style="color:var(--primary-light);"></i> Tiệc nướng BBQ tối</div>
+                    <div style="background:#f8fafc; padding:8px; border-radius:8px;"><i class="fa-solid fa-egg" style="color:var(--primary-light);"></i> Điểm tâm sáng Chủ Nhật</div>
+                    <div style="background:#f8fafc; padding:8px; border-radius:8px;"><i class="fa-solid fa-water" style="color:var(--primary-light);"></i> Áo phao bảo hộ bơi</div>
+                    <div style="background:#f8fafc; padding:8px; border-radius:8px;"><i class="fa-solid fa-apple-whole" style="color:var(--primary-light);"></i> Trái cây đón đoàn</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 2: BẢNG GIÁ CHI TIẾT -->
+        <div class="view-content" id="view-pricing">
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-wallet"></i> Phân Rã Hóa Đơn & Chiết Khấu
+                </div>
+                <div id="pricing-breakdown">
+                    <!-- Dynamic Rows populated by JS -->
+                </div>
+            </div>
+
+            <div class="section-card" style="background-color: #fffbeb; border: 1px solid #fef3c7;">
+                <div class="card-header" style="color: #b45309; border-bottom-color: #fde68a;">
+                    <i class="fa-solid fa-circle-exclamation"></i> Chi phí chưa bao gồm
+                </div>
+                <p style="font-size: 12px; color: #78350f;">
+                    Hóa đơn trên đã bao gồm toàn bộ dịch vụ cốt lõi tại bãi trại. Công ty tự chi trả xe đưa đón khứ hồi đến bãi trại Vĩnh Cửu, Trị An và các trò chơi phát sinh ngoài luồng.
+                </p>
+            </div>
+        </div>
+
+        <!-- TAB 3: LỊCH TRÌNH 2N1Đ -->
+        <div class="view-content" id="view-itinerary">
+            <div class="day-tab-container">
+                <button class="day-btn active" id="btn-day1" onclick="switchDay(1)">THỨ 7: Sáng Đi - Chiều Đua</button>
+                <button class="day-btn" id="btn-day2" onclick="switchDay(2)">CHỦ NHẬT: Kết Nối</button>
+            </div>
+
+            <!-- Day 1 Itinerary -->
+            <div id="timeline-day1" style="display: block;">
+                <div class="timeline-wrapper">
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">07:30 - 10:30</span>
+                        <div class="timeline-title-text">Di chuyển tới Hồ Trị An</div>
+                        <div class="timeline-desc">Xe đón đoàn tại điểm hẹn văn phòng khởi hành đi Vĩnh Cửu, Đồng Nai. Trên xe tổ chức mini-game kết nối nhẹ khởi động tinh thần.</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">11:00 - 13:30</span>
+                        <div class="timeline-title-text">Đến Trại, Ăn Trưa Tự Túc & Nhận Lều</div>
+                        <div class="timeline-desc">Cả đoàn ăn trưa nhẹ tại nhà hàng địa phương, sau đó di chuyển vào Aqua Glamping nhận cụm lều Royal Tent (5 người/lều cố định) mát mẻ trong vườn.</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">14:30 - 16:00</span>
+                        <div class="timeline-title-text">🔥 TEAM BUILDING TRÊN CẠN</div>
+                        <div class="timeline-desc">Tập hợp tại khu vực thảm cỏ trung tâm bãi trại. Tham gia chuỗi trò chơi cạn gắn kết tự quản trò bằng loa kéo nội bộ: <em>"Bước chân đồng lòng"</em>, <em>"Cướp cờ tiếp sức"</em>, hoặc <em>"Vòng tròn gắn kết"</em>.</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">16:00 - 17:30</span>
+                        <div class="timeline-title-text">🌊 TEAM BUILDING DƯỚI NƯỚC: ĐUA SUP</div>
+                        <div class="timeline-desc">Toàn đội trang bị áo phao di chuyển ra lòng hồ. Chia đội tham gia thử thách giải đua thuyền SUP tiếp sức cặp đồng đội tính giờ giật giải. Kết thúc game, đoàn tự do tắm hồ ngắm hoàng hôn.</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">18:30 - 21:30</span>
+                        <div class="timeline-title-text">Đại Tiệc BBQ Nướng Sân Vườn & Giao Lưu</div>
+                        <div class="timeline-desc">Thưởng thức tiệc nướng BBQ đặc sắc do bãi trại chuẩn bị. Kết hợp đốt lửa trại, loa kéo giao lưu văn nghệ tự do đêm muộn.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2 Itinerary -->
+            <div id="timeline-day2" style="display: none;">
+                <div class="timeline-wrapper">
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">06:00 - 07:30</span>
+                        <div class="timeline-title-text">Ngắm Bình Minh Lòng Hồ</div>
+                        <div class="timeline-desc">Thức giấc tự do đón những tia nắng đầu ngày chiếu rọi xuống mặt hồ Trị An lãng đãng sương mờ tĩnh lặng.</div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">07:30 - 08:30</span>
+                        <div class="timeline-content">
+                            <div class="timeline-title-text">Ăn Sáng & Thưởng Thức Nước Uống</div>
+                            <div class="timeline-desc">Dùng điểm tâm sáng trọn gói nạp năng lượng và dùng nước uống tại quầy tự phục vụ của bãi trại (đã bao gồm).</div>
+                        </div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">09:00 - 11:30</span>
+                        <div class="timeline-content">
+                            <div class="timeline-title-text">Chụp Hình Kỷ Niệm Tập Thể</div>
+                            <div class="timeline-desc">Cả đoàn dạo chơi lưu giữ những khoảnh khắc, tấm hình kỷ niệm đẹp của công ty. Thành viên có thể lựa chọn đăng ký tour xe Jeep xuyên rừng Mã Đà (chi phí tự túc).</div>
+                        </div>
+                    </div>
+                    <div class="timeline-node">
+                        <div class="timeline-icon"></div>
+                        <span class="timeline-time-badge">12:00</span>
+                        <div class="timeline-content">
+                            <div class="timeline-title-text">Nghỉ Ngơi & Check-out Ra Về</div>
+                            <div class="timeline-desc">Sắp xếp hành lý cá nhân, làm thủ tục check-out trả lều. Xe đón đoàn quay trở về văn phòng cơ quan. Kết thúc hành trình thành công tốt đẹp.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TAB 4: CHUẨN BỊ / CHECKLIST -->
+        <div class="view-content" id="view-checklist">
+            <div class="section-card">
+                <div class="card-header">
+                    <i class="fa-solid fa-list-check"></i> Đồ Dùng Cần Đem (Nhấp để tick)
+                </div>
+                <div id="checklist-items">
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-custom"></div>
+                        <span class="check-text">Đồ thể thao co giãn tốt để chơi team building cạn</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-custom"></div>
+                        <span class="check-text">Đồ bơi / Đồ dự phòng thay sau khi đua SUP nước</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-custom"></div>
+                        <span class="check-text">Áo khoác gió nhẹ (Ban đêm cạnh hồ gió lớn se lạnh)</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-custom"></div>
+                        <span class="check-text">Kem chống nắng & xịt chống muỗi, côn trùng</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-custom"></div>
+                        <span class="check-text">Loa kéo di động công ty + Còi, ruy băng chia nhóm</span>
+                    </div>
+                    <div class="check-item" onclick="toggleCheck(this)">
+                        <div class="checkbox-custom"></div>
+                        <span class="check-text">Thuốc cá nhân thông dụng (Cảm sốt, bông băng y tế)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Fixed Bottom App Navigation -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('overview', this)">
+                <i class="fa-solid fa-circle-info"></i>
+                <span>Tổng quan</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('pricing', this)">
+                <i class="fa-solid fa-tags"></i>
+                <span>Bảng giá</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('itinerary', this)">
+                <i class="fa-solid fa-calendar-day"></i>
+                <span>Lịch trình</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('checklist', this)">
+                <i class="fa-solid fa-clipboard-list"></i>
+                <span>Chuẩn bị</span>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        let appState = {
+            count: 10
+        };
+
+        const config = {
+            originalTentRate: 1190000, 
+            discountPerPerson: 150000,
+            supRate: 120000
+        };
+
+        function updateBudget() {
+            const numPeople = appState.count;
+            const numTents = Math.ceil(numPeople / 5);
+            const numSups = Math.ceil(numPeople / 2); 
+            
+            const finalTentRate = config.originalTentRate - config.discountPerPerson;
+            const MathTentTotal = finalTentRate * numPeople;
+            const MathSupTotal = config.supRate * numSups;
+            
+            const subtotalBill = MathTentTotal + MathSupTotal;
+            
+            const finalTotalCost = Math.round(subtotalBill * 0.95);
+            const perPersonCost = Math.round(finalTotalCost / numPeople);
+
+            document.getElementById('txt-tent-desc').innerText = "Hạng lều: Royal Tent (" + numTents + " lều)";
+            document.getElementById('txt-total-cost').innerText = finalTotalCost.toLocaleString('vi-VN') + 'đ';
+            document.getElementById('txt-per-cost').innerText = '~' + perPersonCost.toLocaleString('vi-VN') + 'đ/người';
+            
+            document.getElementById('txt-overview-tents').innerText = "Sử dụng " + numTents + " lều Royal Tent";
+
+            renderPricingTable(numPeople, numTents, numSups, MathTentTotal, MathSupTotal, subtotalBill, finalTotalCost, perPersonCost);
+        }
+
+        function setCount(num) {
+            appState.count = num;
+            document.getElementById('btn-count-10').classList.toggle('active', num === 10);
+            document.getElementById('btn-count-15').classList.toggle('active', num === 15);
+            updateBudget();
+        }
+
+        function renderPricingTable(people, tents, sups, tentTotal, supTotal, subtotalBill, total, perPerson) {
+            const container = document.getElementById('pricing-breakdown');
+            const totalSavedByPerson = config.discountPerPerson * people;
+            const totalSavedByBill = Math.round(subtotalBill * 0.05);
+            const finalTotalSavings = totalSavedByPerson + totalSavedByBill;
+
+            container.innerHTML = `
+                <div class="info-row">
+                    <span class="info-label">Giá lều gốc Thứ 7</span>
+                    <span class="info-val" style="text-decoration: line-through; color: var(--text-light);">${config.originalTentRate.toLocaleString('vi-VN')}đ/người</span>
+                </div>
+                <div class="info-row" style="background-color: #fdf2f2; padding: 4px 6px; border-radius:4px; border:none;">
+                    <span class="info-label" style="color: var(--danger); font-weight: 600;">↳ Giảm trừ phòng ở nhóm lớn</span>
+                    <span class="info-val" style="color: var(--danger); font-weight: 700;">-${config.discountPerPerson.toLocaleString('vi-VN')}đ/người</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Tổng tiền phòng (x${people} người / ${tents} lều)</span>
+                    <span class="info-val">${tentTotal.toLocaleString('vi-VN')}đ</span>
+                </div>
+                <div class="info-row">
+                    <span class="info-label">Vé thuê thuyền SUP đua (x${sups} chiếc / 1h)</span>
+                    <span class="info-val">${supTotal.toLocaleString('vi-VN')}đ</span>
+                </div>
+                <div class="info-row" style="border-top:1px dashed #cbd5e1; padding-top: 8px;">
+                    <span class="info-label">Cộng tạm tính toàn hóa đơn</span>
+                    <span class="info-val">${subtotalBill.toLocaleString('vi-VN')}đ</span>
+                </div>
+                <div class="info-row" style="background-color: #fef3c7; padding: 4px 6px; border-radius:4px; border:none;">
+                    <span class="info-label" style="color:#b45309; font-weight: 600;">↳ Ưu đãi bổ sung toàn đoàn (-5%)</span>
+                    <span class="info-val" style="color: #b45309; font-weight: 700;">-${totalSavedByBill.toLocaleString('vi-VN')}đ</span>
+                </div>
+                <div class="info-row" style="margin-top:12px; border-top:1px solid #0f766e; padding-top:10px;">
+                    <span class="info-label" style="font-weight:700; color:var(--dark); font-size:14px;">TỔNG CHI PHÍ CUỐI CÙNG</span>
+                    <span class="info-val" style="font-weight:800; color:#0d9488; font-size:18px;">${total.toLocaleString('vi-VN')}đ</span>
+                </div>
+                <div class="info-row" style="background-color: #f0fdf4; padding: 8px; border-radius: 8px; margin-top:6px;">
+                    <span class="info-label" style="font-weight:700; color: #15803d;">Chi phí thực tế chia đều / Người</span>
+                    <span class="info-val" style="font-weight:800; color:#166534; font-size:14px;">${perPerson.toLocaleString('vi-VN')}đ/người</span>
+                </div>
+                <div style="font-size:11.5px; color: var(--text-light); text-align:right; margin-top:8px;">
+                    🎉 Tổng ngân sách đã tối ưu giảm được: <strong style="color:var(--danger);">${finalTotalSavings.toLocaleString('vi-VN')}đ</strong>
+                </div>
+            `;
+        }
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.view-content').forEach(v => v.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+            document.getElementById('view-' + tabId).classList.add('active');
+            element.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function switchDay(dayNum) {
+            document.getElementById('btn-day1').classList.toggle('active', dayNum === 1);
+            document.getElementById('btn-day2').classList.toggle('active', dayNum === 2);
+            document.getElementById('timeline-day1').style.display = dayNum === 1 ? 'block' : 'none';
+            document.getElementById('timeline-day2').style.display = dayNum === 2 ? 'block' : 'none';
+        }
+
+        function toggleCheck(element) {
+            element.classList.toggle('checked');
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const totalItems = documentNormally I can help with things like this, but I don't seem to have access to that content. You can try again or ask me for something else.
